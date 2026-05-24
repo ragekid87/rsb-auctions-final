@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RSB Auctions</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#073b8e">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <img class="brand-logo" src="/assets/rsb-auction.png" alt="RSB Aquatics Auction logo">
+      <div>
+        <h1>RSB Auctions</h1>
+        <a class="site-link" href="https://rsbaquatics.com" target="_blank" rel="noreferrer">rsbaquatics.com</a>
+      </div>
+      <nav class="top-actions" aria-label="Auction links">
+        <details class="admin-menu">
+          <summary aria-label="Open site menu">Menu</summary>
+          <div class="admin-menu-options">
+            <a href="#signupPanel">Client Sign Up</a>
+            <a href="/admin.html">Admin</a>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <section id="nextAuctionBanner" class="next-auction-banner hidden" aria-live="polite">
+        <span>Next Auction In</span>
+        <strong id="nextAuctionCountdown"></strong>
+        <small id="nextAuctionDate"></small>
+      </section>
+
+      <section class="welcome-band">
+        <div>
+          <p class="eyebrow">Bid with confidence</p>
+          <h2>Live auction items with clear timers and bidder updates.</h2>
+        </div>
+        <details class="donate-menu">
+          <summary>Donate R10</summary>
+          <div class="donate-options">
+            <p>Send cash to 0828510823</p>
+            <a href="tel:*120*321%23">FNB eWallet</a>
+            <a href="tel:*120*2272%23">Absa CashSend</a>
+            <a href="tel:*120*3279%23">Capitec Send Cash</a>
+            <a href="tel:*120*2345%23">Standard Bank Instant Money</a>
+          </div>
+        </details>
+      </section>
+
+      <section id="signupPanel" class="panel signup-panel">
+        <div>
+          <h2>Join the auction</h2>
+          <p>Enter your details once, then bid on any live lot.</p>
+        </div>
+        <form id="signupForm" class="grid-form">
+          <label>Name<input name="name" autocomplete="given-name" required></label>
+          <label>Surname<input name="surname" autocomplete="family-name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Contact number<input name="contact" autocomplete="tel" required></label>
+          <button type="submit">Sign Up</button>
+        </form>
+      </section>
+
+      <section id="bidderPanel" class="status-strip hidden">
+        <div>
+          <strong id="bidderName"></strong>
+          <span id="winningTotal"></span>
+        </div>
+        <button id="clientLogoutBtn" class="secondary" type="button">Log Out</button>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Live Items</h2>
+          <span id="refreshNote">Live auction board</span>
+        </div>
+        <div id="lots" class="lots"></div>
+      </section>
+    </main>
+
+    <aside id="auctionBubble" class="auction-bubble hidden" aria-live="polite">
+      <strong></strong>
+      <span></span>
+    </aside>
+
+    <template id="lotTemplate">
+      <article class="lot-card">
+        <div class="lot-media hidden"></div>
+        <div class="lot-body">
+          <div class="lot-title-row">
+            <h3></h3>
+            <span class="badge"></span>
+          </div>
+          <dl>
+            <div><dt>Time</dt><dd class="timer"></dd></div>
+            <div><dt>Bids</dt><dd class="bid-count"></dd></div>
+            <div><dt>Lots</dt><dd class="lot-quantity"></dd></div>
+            <div><dt>Start</dt><dd class="start-bid"></dd></div>
+          </dl>
+          <form class="bid-form">
+            <input name="amount" type="number" min="0" step="1" required>
+            <button type="submit">Bid</button>
+          </form>
+          <div class="quick-bids" aria-label="Quick bid amounts">
+            <button type="button" data-increment="10">+10</button>
+            <button type="button" data-increment="20">+20</button>
+            <button type="button" data-increment="50">+50</button>
+            <button type="button" data-increment="100">+100</button>
+          </div>
+          <p class="winner"></p>
+          <div class="winner-buy hidden">
+            <p></p>
+            <button type="button" data-quantity="1">Confirm 1 Lot</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script type="text/javascript" src="/app.js?v=next-auction-1"></script>
+  </body>
+</html>
